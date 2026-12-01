@@ -15,7 +15,7 @@ test('Verifica título da página', async ({ page }) => {
   await expect(page).toHaveTitle(/Automation Exercise/)
 })
 
-test('cadastro de usuario', async ({ page }) => {
+test('TC01', async ({ page }) => {
  const email = gerarEmailAleatorio()
   await page.goto('https://www.automationexercise.com/');
   await page.getByRole('link', { name: ' Signup / Login' }).click();
@@ -60,7 +60,7 @@ test('cadastro de usuario', async ({ page }) => {
 });
 
 
-test('login correto', async ({ page }) => {
+test('TC02', async ({ page }) => {
   await page.goto('https://www.automationexercise.com/');
   await page.getByRole('link', { name: ' Signup / Login' }).click();
   await page.locator('form').filter({ hasText: 'Login' }).getByPlaceholder('Email Address').click();
@@ -71,7 +71,7 @@ test('login correto', async ({ page }) => {
   await expect(page.locator('#header')).toContainText('Logged in as yalle');
 });
 
-test('login incorreto', async ({ page }) => {
+test('TC03', async ({ page }) => {
   await page.goto('https://www.automationexercise.com/');
   await page.getByRole('link', { name: ' Signup / Login' }).click();
   await page.locator('form').filter({ hasText: 'Login' }).getByPlaceholder('Email Address').click();
@@ -81,7 +81,7 @@ test('login incorreto', async ({ page }) => {
   await page.getByRole('button', { name: 'Login' }).click();
   await expect(page.locator('#form')).toContainText('Your email or password is incorrect!');
 });
-test('logout', async ({ page }) => {
+test('TC04', async ({ page }) => {
   await page.goto('https://www.automationexercise.com/');
   await page.getByRole('link', { name: ' Signup / Login' }).click();
   await page.locator('form').filter({ hasText: 'Login' }).getByPlaceholder('Email Address').click();
@@ -93,7 +93,7 @@ test('logout', async ({ page }) => {
   await page.getByRole('link', { name: ' Logout' }).click();
   await expect(page.locator('#form')).toContainText('Login to your account');
 });
-test('registro com email existente', async ({ page }) => {
+test('TC05', async ({ page }) => {
   await page.goto('https://www.automationexercise.com/');
   await page.getByRole('link', { name: ' Signup / Login' }).click();
   await page.getByRole('textbox', { name: 'Name' }).click();
@@ -103,10 +103,10 @@ test('registro com email existente', async ({ page }) => {
   await page.getByRole('button', { name: 'Signup' }).click();
   await expect(page.locator('#form')).toContainText('Email Address already exist!');
 });
-test('contact us', async ({ page }) => {
+test('TC06', async ({ page }) => {
   await page.goto('https://www.automationexercise.com/');
   await page.getByRole('link', { name: ' Contact us' }).click();
-  await expect(page.locator('#contact-page')).toContainText('Get In Touch');
+  await expect(page.getByRole('heading', { name: 'Get In Touch' })).toBeVisible();
   await page.getByRole('textbox', { name: 'Name' }).click();
   await page.getByRole('textbox', { name: 'Name' }).fill('yalle');
   await page.getByRole('textbox', { name: 'Email', exact: true }).click();
@@ -115,18 +115,19 @@ test('contact us', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Subject' }).fill('bom');
   await page.getByRole('textbox', { name: 'Your Message Here' }).click();
   await page.getByRole('textbox', { name: 'Your Message Here' }).fill('dia');
+  await page.getByRole('button', { name: 'Choose File' }).setInputFiles('assets/arquivo.txt');
   page.once('dialog', dialog => {
     console.log(`Dialog message: ${dialog.message()}`);
     dialog.dismiss().catch(() => {});
   });
   await page.getByRole('button', { name: 'Submit' }).click();
 });
-test('pagina de test case', async ({ page }) => {
+test('TC07', async ({ page }) => {
   await page.goto('https://www.automationexercise.com/');
   await page.getByRole('link', { name: ' Test Cases' }).click();
   await expect(page.locator('b')).toContainText('Test Cases');
 });
-test('verificar produto', async ({ page }) => {
+test('TC08', async ({ page }) => {
   await page.goto('https://www.automationexercise.com/');
   await page.getByRole('link', { name: ' Products' }).click();
   await page.getByRole('link', { name: ' View Product' }).first().click();
@@ -137,7 +138,7 @@ test('verificar produto', async ({ page }) => {
   await expect(page.locator('section')).toContainText('Category: Women > Tops');
   await expect(page.locator('section')).toContainText('Rs. 500');
 });
-test('verificar produto procurado', async ({ page }) => {
+test('TC09', async ({ page }) => {
   await page.goto('https://www.automationexercise.com/');
   await page.getByRole('link', { name: ' Products' }).click();
   await page.getByRole('textbox', { name: 'Search Product' }).click();
@@ -147,7 +148,7 @@ test('verificar produto procurado', async ({ page }) => {
   await expect(page.locator('body')).toContainText('Searched Products  Added! Your product has been added to cart. View Cart Continue Shopping Rs. 500 Blue Top Add to cart Rs. 500 Blue Top Add to cart View Product');
 });
 
-test('verificar subscription', async ({ page }) => {
+test('TC10', async ({ page }) => {
   await page.goto('https://www.automationexercise.com/');
   await expect(page.locator('#footer')).toContainText('Subscription');
   await page.getByRole('textbox', { name: 'Your email address' }).click();
